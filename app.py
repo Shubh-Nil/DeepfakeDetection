@@ -4,7 +4,18 @@ from pathlib import Path
 
 import gradio as gr
 
-from inference import predict
+try:
+    import spaces
+except ImportError:
+    # The ZeroGPU decorator is provided by Hugging Face; local runs do not need it.
+    class _LocalSpaces:
+        @staticmethod
+        def GPU(function):
+            return function
+
+    spaces = _LocalSpaces()
+
+from inference import load_detector, predict
 
 
 ROOT = Path(__file__).resolve().parent
@@ -14,7 +25,11 @@ EXAMPLES = [
     str(ROOT / "data/demo/fake/DALLE_3/31e1705629385429_OpenDatasets_1162407746059120711.png"),
 ]
 
+# ZeroGPU prepares CUDA placement during startup, before it allocates a real GPU.
+load_detector()
 
+
+@spaces.GPU
 def analyze(image):
     try:
         result = predict(image)
