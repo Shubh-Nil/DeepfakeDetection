@@ -1,0 +1,22 @@
+{
+  "model_repo": "MoeNew/OmniDFA",
+  "revision": "b4c0f420461f154c0d71f1abc13fa01e11e4975b",
+  "checkpoints": {
+    "OmniDFA_part1_epoch[20].pth": {
+      "bytes": 1198070905,
+      "sha256": "91d368bbd24a20a3cbe9b1f381e334580cef7f4c1c10f7d058961371945d1e33"
+    },
+    "OmniDFA_part2_epoch[20].pth": {
+      "bytes": 1198070905,
+      "sha256": "8fbec98cced54e657856a961ca1b234a880ba93b2fd5b92efbbbb5c64c0227cd"
+    },
+    "OmniDFA_part3_epoch[20].pth": {
+      "bytes": 1198070905,
+      "sha256": "bbe7b581cb096c0db142424f6dedb0e0508e105ed59943549eff7cf90a4438c6"
+    },
+    "OmniDFA_zero_shot_epoch[40].pth": {
+      "bytes": 1198070905,
+      "sha256": "616d3a0d3cc0b89d366b7f18fa531dd022f09fa2c15acd9aa4c8d7fee851b457"
+    }
+  }
+}

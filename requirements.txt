@@ -1,0 +1,8 @@
+--extra-index-url https://download.pytorch.org/whl/cpu
+gradio==5.50.0
+torch==2.6.0+cpu
+torchvision==0.21.0+cpu
+timm==1.0.31
+huggingface-hub>=0.26,<2
+Pillow>=10,<12
+dill>=0.3,<1

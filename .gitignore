@@ -1,0 +1,6 @@
+# OmniDFA checkpoints are fetched from the authors' Hugging Face model repo.
+# Keep them local; the GitHub workflow otherwise copies the repo into the Space.
+models/omnidfa/*.pth
+models/omnidfa/*.part
+__pycache__/
+*.py[cod]
