@@ -10,8 +10,8 @@ except ImportError:
     # The ZeroGPU decorator is provided by Hugging Face; local runs do not need it.
     class _LocalSpaces:
         @staticmethod
-        def GPU(function):
-            return function
+        def GPU(function=None, **_kwargs):
+            return function if function is not None else (lambda wrapped: wrapped)
 
     spaces = _LocalSpaces()
 
@@ -43,6 +43,23 @@ def analyze(image):
     return summary, result
 
 
+@spaces.GPU(duration=120)
+def explain_image(image):
+    from pixelsleuth import predict as hybrid_predict
+
+    try:
+        result = hybrid_predict(image, detector="omnidfa")
+    except ValueError as exc:
+        raise gr.Error(str(exc)) from exc
+    summary = (
+        f"## Prediction: {result['prediction']}\n"
+        "OmniDFA made the decision. Pixel Sleuth's public explanation model "
+        "described the image for that label."
+    )
+    return (summary, result["simple_explanation"],
+            result["complex_explanation"], result)
+
+
 with gr.Blocks(title="Real or AI-generated? · OmniDFA") as demo:
     gr.Markdown(
         "# Real or AI-generated?\n"
@@ -56,6 +73,15 @@ with gr.Blocks(title="Real or AI-generated? · OmniDFA") as demo:
             details = gr.JSON(label="Model score and image details")
     button = gr.Button("Analyze image", variant="primary")
     button.click(analyze, inputs=image, outputs=[summary, details])
+    gr.Markdown("## Explain the image\nThe first request may be slow while the large explanation model loads. The plain-language answer currently uses the public complex model with a simpler prompt; the separate concise checkpoint requires access.")
+    explain_button = gr.Button("Analyze with visual explanation")
+    simple_explanation = gr.Textbox(label="Plain-language explanation", lines=4)
+    complex_explanation = gr.Textbox(label="Detailed explanation", lines=8)
+    explanation_details = gr.JSON(label="Models and scores")
+    explain_button.click(
+        explain_image, inputs=image,
+        outputs=[summary, simple_explanation, complex_explanation, explanation_details],
+    )
     gr.Examples(examples=EXAMPLES, inputs=image, label="Try an example")
     gr.Markdown(
         "**How to read the result:** A real-similarity score at or above the saved "

@@ -1,0 +1,7 @@
+# Optional single-image Pixel Sleuth pipeline. Keep this separate from the
+# lightweight OmniDFA Space; the released detector and Qwen models are large.
+-r requirements.txt
+transformers>=4.57,<6
+peft>=0.18,<1
+accelerate>=1,<2
+safetensors>=0.5,<1
